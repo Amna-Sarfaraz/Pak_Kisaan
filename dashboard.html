@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard - Pak Kisaan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #d9f5dc;
+      font-family: 'Quicksand', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 50px auto;
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #2c5f2d;
+      margin-bottom: 30px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input[type="number"],
+    select,
+    input[type="file"] {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    input[type="submit"] {
+      background-color: #2c5f2d;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 1rem;
+      margin-top: 10px;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #1e441b;
+    }
+
+    .prediction-result {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 1.3rem;
+      color: #2c5f2d;
+    }
+
+    .divider {
+      margin: 30px 0;
+      border-top: 1px solid #aaa;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>🌾 Crop Yield Predictor</h2>
+
+    <form action="/predict" method="POST">
+      <label>Rainfall (mm):</label>
+      <input type="number" name="Rainfall_mm" required>
+
+      <label>Temperature (°C):</label>
+      <input type="number" name="Temperature_Celsius" required>
+
+      <label>Days to Harvest:</label>
+      <input type="number" name="Days_to_Harvest" required>
+
+      <label>Crop:</label>
+      <select name="Crop">
+      <option value="Cotton">Cotton</option>
+      <option value="Rice">Rice</option>
+      <option value="Barley">Barley</option>
+      <option value="Soybean">Soybean</option>
+      <option value="Wheat">Wheat</option>
+      </select>
+
+      <label>Fertilizer Used:</label>
+      <select name="Fertilizer_Used">
+        <option value="True">Yes</option>
+        <option value="False">No</option>
+      </select>
+
+      <label>Irrigation Used:</label>
+      <select name="Irrigation_Used">
+        <option value="True">Yes</option>
+        <option value="False">No</option>
+      </select>
+
+      <label>Weather Condition:</label>
+      <select name="Weather_Condition">
+        <option value="Sunny">Sunny</option>
+        <option value="Rainy">Rainy</option>
+        <option value="Cloudy">Cloudy</option>
+      </select>
+
+      <label>Region:</label>
+      <select name="Region">
+        <option value="North">North</option>
+        <option value="South">South</option>
+        <option value="West">West</option>
+      </select>
+
+      <label>Soil Type:</label>
+      <select name="Soil_Type">
+        <option value="Clay">Clay</option>
+        <option value="Loam">Loam</option>
+        <option value="Peaty">Peaty</option>
+        <option value="Sandy">Sandy</option>
+      </select>
+
+      <input type="submit" value="Predict Yield">
+    </form>
+    
+    <div class="divider"></div>
+
+<h2>📄 Upload CSV for Batch Prediction</h2>
+
+<form action="/predict_csv" method="POST" enctype="multipart/form-data">
+  <label>Select CSV File:</label>
+  <input type="file" name="csv_file" accept=".csv" required>
+  <input type="submit" value="Upload & Predict">
+</form>
+
+{% if csv_predictions %}
+  <div class="prediction-result">
+    <strong>Batch Predictions:</strong>
+    <ul>
+      {% for pred in csv_predictions %}
+        <li>{{ pred }} tons/hectare</li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}
+
+  {% if prediction %}
+      <div class="prediction-result">
+        <strong>Predicted Yield:</strong> {{ prediction }} tons/hectare
+      </div>
+  {% endif %}
+
+
+</body>
+</html>
